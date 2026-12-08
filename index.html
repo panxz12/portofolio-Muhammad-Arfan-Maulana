@@ -55,7 +55,7 @@
   }
   .loader-kata .huruf{
     display:inline-block;
-    animation:huruf-masuk 2.2s cubic-bezier(.22,1,.36,1) both;
+    animation:huruf-masuk 3.5s cubic-bezier(.22,1,.36,1) both;
   }
   .loader-kata .huruf.miring{
     font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--mint);
@@ -477,7 +477,7 @@
     }
 
     var mulai = performance.now();
-    var durasi = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 6000;
+    var durasi = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 10000;
     function langkah(sekarang) {
       var p = Math.min((sekarang - mulai) / durasi, 1);
       var mudah = p * p * (3 - 2 * p); // naik stabil, tidak melonjak di awal
@@ -491,7 +491,7 @@
       }
     }
     requestAnimationFrame(langkah);
-    setTimeout(tutupLoader, 9000); // pengaman, jangan sampai loading nyangkut
+    setTimeout(tutupLoader, 14000); // pengaman, jangan sampai loading nyangkut
   })();
 
   var pengamat = new IntersectionObserver(function (entries) {
