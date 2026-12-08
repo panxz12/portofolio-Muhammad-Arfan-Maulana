@@ -228,6 +228,38 @@
   .kontak-panel{text-align:left}
   .kontak-panel .isi{max-width:560px}
 
+  /* Sertifikat */
+  .sert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;position:relative}
+  .sert-kartu{
+    background:var(--panel2);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .sert-gambar{
+    height:104px;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:#08110e;border-bottom:1px solid rgba(255,255,255,.06);
+    font-family:"Instrument Serif",serif;font-style:italic;font-size:27px;line-height:1.25;color:var(--mint);
+    padding:12px;
+  }
+  .sert-isi{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .sert-isi .tag{font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--mint);text-transform:uppercase}
+  .sert-isi h3{font-size:17.5px;font-weight:800;margin:7px 0 14px;line-height:1.35}
+  .sert-detail{list-style:none;border-top:1px solid rgba(255,255,255,.07);margin-bottom:18px}
+  .sert-detail li{
+    display:flex;justify-content:space-between;gap:12px;padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px;
+  }
+  .sert-detail span{color:var(--muted);font-weight:600;flex:none}
+  .sert-detail b{font-weight:700;text-align:right;word-break:break-all}
+  .sert-link{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .sert-link a{
+    text-decoration:none;text-align:center;font-weight:800;font-size:13.5px;
+    padding:11px 16px;border-radius:999px;transition:.2s;
+  }
+  .sert-link .btn-pdf{background:var(--mint);color:#04231c}
+  .sert-link .btn-pdf:hover{transform:translateY(-2px)}
+  .sert-link .btn-cek{border:1px solid var(--line);color:#c4d2cb}
+  .sert-link .btn-cek:hover{border-color:var(--mint);color:var(--mint)}
+
   footer{
     padding:38px 24px 44px;text-align:center;color:#63766c;font-size:13px;
   }
@@ -238,7 +270,7 @@
   .muncul.masuk{opacity:1;transform:none}
 
   @media (max-width:860px){
-    .tentang-grid,.skill-grid,.praktik-grid{grid-template-columns:1fr}
+    .tentang-grid,.skill-grid,.praktik-grid,.sert-grid{grid-template-columns:1fr}
     .panel{padding:32px 24px;border-radius:22px}
     .hero{padding:132px 20px 72px}
     .badge-layang.b-sembunyi{display:none}
@@ -269,6 +301,7 @@
       <a href="#keahlian">Keahlian</a>
       <a href="#praktik">Praktik</a>
       <a href="#pendidikan">Pendidikan</a>
+      <a href="#sertifikat">Sertifikat</a>
       <a href="#kontak">Kontak</a>
       <a class="pill" href="https://github.com/panxz12" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -434,6 +467,68 @@
           <p>Jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT) — sedang menempuh.</p>
         </div>
         <div class="panah">&#8599;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sertifikat -->
+  <section id="sertifikat">
+    <div class="panel muncul">
+      <div class="label-kecil">Certificates</div>
+      <h2 class="judul">Sertifikat <em>Saya</em></h2>
+      <p class="isi" style="margin-bottom:22px">Sertifikat kursus dari Aguna Course yang sudah saya selesaikan. Klik tombol di tiap kartu untuk melihat PDF-nya, atau cek keasliannya di situs Aguna Course.</p>
+
+      <div class="sert-grid">
+        <div class="sert-kartu">
+          <div class="sert-gambar">Virtual Machine<br>Fundamental</div>
+          <div class="sert-isi">
+            <span class="tag">Aguna Course</span>
+            <h3>Virtual Machine Fundamental</h3>
+            <ul class="sert-detail">
+              <li><span>No. Sertifikat</span><b>AC-111-67827408-76</b></li>
+              <li><span>Diterbitkan</span><b>3 September 2025</b></li>
+              <li><span>Ditandatangani</span><b>Ahmad Rosid Komarudin</b></li>
+            </ul>
+            <div class="sert-link">
+              <a class="btn-pdf" href="sertifikat/virtual-machine-fundamental-AC-111-67827408-76.pdf" target="_blank" rel="noopener">Lihat PDF &#8599;</a>
+              <a class="btn-cek" href="https://agunacourse.com/cek-sertifikat" target="_blank" rel="noopener">Cek di Aguna Course</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sert-kartu">
+          <div class="sert-gambar">Linux<br>Fundamental</div>
+          <div class="sert-isi">
+            <span class="tag">Aguna Course</span>
+            <h3>Linux Fundamental</h3>
+            <ul class="sert-detail">
+              <li><span>No. Sertifikat</span><b>AC-667-61644122-29</b></li>
+              <li><span>Diterbitkan</span><b>15 September 2025</b></li>
+              <li><span>Ditandatangani</span><b>Ahmad Rosid Komarudin</b></li>
+            </ul>
+            <div class="sert-link">
+              <a class="btn-pdf" href="sertifikat/linux-fundamental-AC-667-61644122-29.pdf" target="_blank" rel="noopener">Lihat PDF &#8599;</a>
+              <a class="btn-cek" href="https://agunacourse.com/cek-sertifikat" target="_blank" rel="noopener">Cek di Aguna Course</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sert-kartu">
+          <div class="sert-gambar">Network<br>Fundamental</div>
+          <div class="sert-isi">
+            <span class="tag">Aguna Course</span>
+            <h3>Network Fundamental</h3>
+            <ul class="sert-detail">
+              <li><span>No. Sertifikat</span><b>AC-159-22884775-42</b></li>
+              <li><span>Diterbitkan</span><b>5 November 2025</b></li>
+              <li><span>Ditandatangani</span><b>Ahmad Rosid Komarudin</b></li>
+            </ul>
+            <div class="sert-link">
+              <a class="btn-pdf" href="sertifikat/network-fundamental-AC-159-22884775-42.pdf" target="_blank" rel="noopener">Lihat PDF &#8599;</a>
+              <a class="btn-cek" href="https://agunacourse.com/cek-sertifikat" target="_blank" rel="noopener">Cek di Aguna Course</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
