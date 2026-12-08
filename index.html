@@ -322,6 +322,28 @@
   .musik-tutup:hover{color:var(--text);border-color:var(--mint)}
   .musik-popup iframe{width:100%;height:152px;border-radius:14px;border:1px solid var(--line);display:block;background:#121212}
 
+  /* Animasi pencet untuk semua elemen yang bisa ditekan */
+  a,button{-webkit-tap-highlight-color:transparent}
+  .brand{display:inline-block}
+  .musik-btn-fab{overflow:hidden}
+  .btn,.sert-link a,.musik-tutup{position:relative;overflow:hidden}
+  .btn,.sert-link a,.musik-tutup,.nav-link a,.brand{
+    transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn:active,.sert-link a:active,.musik-tutup:active{transform:scale(.94)}
+  .nav-link a{display:inline-block}
+  .nav-link a:active,.brand:active{transform:scale(.92)}
+  .musik-btn-fab:active{transform:scale(.9)}
+  .skill-kartu,.praktik-kartu,.sert-kartu,.bukti-kartu{transition:transform .15s ease}
+  .skill-kartu:active,.praktik-kartu:active,.sert-kartu:active,.bukti-kartu:active{transform:scale(.985)}
+  .bukti-kartu a:active .bukti-gambar img,.sert-gambar-link:active img{transform:scale(.97)}
+  .ripple{
+    position:absolute;border-radius:50%;background:rgba(255,255,255,.45);
+    transform:scale(0);opacity:.8;pointer-events:none;
+    animation:ripple .6s ease-out forwards;
+  }
+  @keyframes ripple{to{transform:scale(4);opacity:0}}
+
   footer{
     padding:38px 24px 44px;text-align:center;color:#63766c;font-size:13px;
   }
@@ -795,6 +817,21 @@
       if (e.key === 'Escape') aturTerbuka(false);
     });
   })();
+
+  // Efek riak saat tombol atau link ditekan
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest ? e.target.closest('.btn, .sert-link a, .musik-btn-fab, .musik-tutup, .nav-link a.pill') : null;
+    if (!el) return;
+    var rect = el.getBoundingClientRect();
+    var span = document.createElement('span');
+    span.className = 'ripple';
+    var ukuran = Math.max(rect.width, rect.height) * 2;
+    span.style.width = span.style.height = ukuran + 'px';
+    span.style.left = (e.clientX - rect.left - ukuran / 2) + 'px';
+    span.style.top = (e.clientY - rect.top - ukuran / 2) + 'px';
+    el.appendChild(span);
+    setTimeout(function () { span.remove(); }, 650);
+  });
 
   var pengamat = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
