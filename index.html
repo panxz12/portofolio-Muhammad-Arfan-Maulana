@@ -259,6 +259,22 @@
   .sert-link .btn-pdf:hover{transform:translateY(-2px)}
   .sert-link .btn-cek{border:1px solid var(--line);color:#c4d2cb}
   .sert-link .btn-cek:hover{border-color:var(--mint);color:var(--mint)}
+  .sert-gambar-link{display:block;border-bottom:1px solid rgba(255,255,255,.06)}
+  .sert-img{width:100%;height:auto;display:block}
+
+  /* Bukti praktik */
+  .bukti-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;position:relative}
+  .bukti-kartu{background:var(--panel2);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .bukti-kartu.lebar{grid-column:1 / -1}
+  .bukti-gambar{display:block;aspect-ratio:16/10;overflow:hidden;background:#08110e;border-bottom:1px solid rgba(255,255,255,.06)}
+  .bukti-gambar img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .bukti-kartu:hover .bukti-gambar img{transform:scale(1.03)}
+  .bukti-gambar.tinggi-auto{aspect-ratio:auto}
+  .bukti-gambar.tinggi-auto img{height:auto;object-fit:contain}
+  .bukti-isi{padding:20px 22px 22px}
+  .bukti-isi .tag{font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--mint);text-transform:uppercase}
+  .bukti-isi h3{font-size:17px;font-weight:800;margin:7px 0 5px}
+  .bukti-isi p{color:var(--muted);font-size:14px;line-height:1.65}
 
   footer{
     padding:38px 24px 44px;text-align:center;color:#63766c;font-size:13px;
@@ -270,7 +286,7 @@
   .muncul.masuk{opacity:1;transform:none}
 
   @media (max-width:860px){
-    .tentang-grid,.skill-grid,.praktik-grid,.sert-grid{grid-template-columns:1fr}
+    .tentang-grid,.skill-grid,.praktik-grid,.sert-grid,.bukti-grid{grid-template-columns:1fr}
     .panel{padding:32px 24px;border-radius:22px}
     .hero{padding:132px 20px 72px}
     .badge-layang.b-sembunyi{display:none}
@@ -300,6 +316,7 @@
       <a href="#tentang">Tentang</a>
       <a href="#keahlian">Keahlian</a>
       <a href="#praktik">Praktik</a>
+      <a href="#bukti">Bukti</a>
       <a href="#pendidikan">Pendidikan</a>
       <a href="#sertifikat">Sertifikat</a>
       <a href="#kontak">Kontak</a>
@@ -456,6 +473,80 @@
     </div>
   </section>
 
+  <!-- Bukti praktik -->
+  <section id="bukti">
+    <div class="panel muncul">
+      <div class="label-kecil">Task evidence</div>
+      <h2 class="judul">Bukti <em>Praktik</em></h2>
+      <p class="isi" style="margin-bottom:22px">Screenshot hasil tugas yang pernah saya kerjakan. Klik gambarnya untuk melihat lebih besar.</p>
+
+      <div class="bukti-grid">
+        <div class="bukti-kartu">
+          <a href="bukti/01-membuat-vpc.jpg" target="_blank" rel="noopener" aria-label="Perbesar gambar membuat VPC"><span class="bukti-gambar"><img src="bukti/01-membuat-vpc.jpg" alt="Screenshot pembuatan VPC di AWS" loading="lazy"></span></a>
+          <div class="bukti-isi">
+            <span class="tag">LK Cloud 3.1 &bull; AWS VPC</span>
+            <h3>Membuat VPC</h3>
+            <p>Konfigurasi VPC di AWS sebagai langkah awal membangun jaringan cloud.</p>
+          </div>
+        </div>
+
+        <div class="bukti-kartu">
+          <a href="bukti/02-launch-ec2-web-server.jpg" target="_blank" rel="noopener" aria-label="Perbesar gambar launch EC2 web server"><span class="bukti-gambar"><img src="bukti/02-launch-ec2-web-server.jpg" alt="Screenshot launch instance EC2 untuk web server" loading="lazy"></span></a>
+          <div class="bukti-isi">
+            <span class="tag">LK Cloud 3.1 &bull; EC2</span>
+            <h3>Launch EC2 Web Server</h3>
+            <p>Instance EC2 untuk web server dibuat di dalam VPC yang sudah dikonfigurasi.</p>
+          </div>
+        </div>
+
+        <div class="bukti-kartu lebar">
+          <a href="bukti/03-remote-ssh-putty-web.jpg" target="_blank" rel="noopener" aria-label="Perbesar gambar remote SSH"><span class="bukti-gambar tinggi-auto"><img src="bukti/03-remote-ssh-putty-web.jpg" alt="Screenshot terminal remote SSH ke web server lewat bastion" loading="lazy"></span></a>
+          <div class="bukti-isi">
+            <span class="tag">LK Cloud 3.1 &bull; Remote SSH</span>
+            <h3>Remote SSH ke Web Server</h3>
+            <p>Koneksi SSH ke web server lewat bastion host menggunakan PuTTY/Pageant.</p>
+          </div>
+        </div>
+
+        <div class="bukti-kartu">
+          <a href="bukti/05-crud-create-berhasil.jpg" target="_blank" rel="noopener" aria-label="Perbesar gambar hasil pengujian CRUD"><span class="bukti-gambar"><img src="bukti/05-crud-create-berhasil.jpg" alt="Screenshot hasil pengujian CRUD aplikasi web" loading="lazy"></span></a>
+          <div class="bukti-isi">
+            <span class="tag">LK Cloud 3.1 &bull; Web Dinamis</span>
+            <h3>Pengujian CRUD Aplikasi Web</h3>
+            <p>Data baru berhasil dibuat dan terbaca kembali di aplikasi web yang berjalan di EC2.</p>
+          </div>
+        </div>
+
+        <div class="bukti-kartu">
+          <a href="bukti/06-info-php-ec2.jpg" target="_blank" rel="noopener" aria-label="Perbesar gambar info PHP di EC2"><span class="bukti-gambar"><img src="bukti/06-info-php-ec2.jpg" alt="Screenshot halaman info PHP di EC2" loading="lazy"></span></a>
+          <div class="bukti-isi">
+            <span class="tag">LK Cloud 2 &bull; EC2</span>
+            <h3>Info PHP di EC2</h3>
+            <p>Halaman info PHP yang berjalan di instance EC2 sebagai hasil uji coba.</p>
+          </div>
+        </div>
+
+        <div class="bukti-kartu">
+          <a href="bukti/07-nagios-web-server.jpg" target="_blank" rel="noopener" aria-label="Perbesar gambar monitoring Nagios web server"><span class="bukti-gambar"><img src="bukti/07-nagios-web-server.jpg" alt="Screenshot monitoring web server dengan Nagios" loading="lazy"></span></a>
+          <div class="bukti-isi">
+            <span class="tag">LK Cloud 3.2 &bull; Nagios</span>
+            <h3>Monitoring Web Server</h3>
+            <p>Hasil monitoring web server menggunakan Nagios (tampilan Services).</p>
+          </div>
+        </div>
+
+        <div class="bukti-kartu">
+          <a href="bukti/08-nagios-database.jpg" target="_blank" rel="noopener" aria-label="Perbesar gambar monitoring Nagios database"><span class="bukti-gambar"><img src="bukti/08-nagios-database.jpg" alt="Screenshot monitoring database dengan Nagios" loading="lazy"></span></a>
+          <div class="bukti-isi">
+            <span class="tag">LK Cloud 3.2 &bull; Nagios</span>
+            <h3>Monitoring Database</h3>
+            <p>Hasil akhir monitoring database menggunakan Nagios (tampilan Services).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Pendidikan -->
   <section id="pendidikan">
     <div class="panel muncul">
@@ -480,7 +571,7 @@
 
       <div class="sert-grid">
         <div class="sert-kartu">
-          <div class="sert-gambar">Virtual Machine<br>Fundamental</div>
+          <a class="sert-gambar-link" href="sertifikat/virtual-machine-fundamental-AC-111-67827408-76.pdf" target="_blank" rel="noopener" aria-label="Lihat PDF sertifikat Virtual Machine Fundamental"><img class="sert-img" src="sertifikat/virtual-machine-fundamental-AC-111-67827408-76.jpg" alt="Sertifikat Virtual Machine Fundamental — Muhammad Arfan Maulana" loading="lazy"></a>
           <div class="sert-isi">
             <span class="tag">Aguna Course</span>
             <h3>Virtual Machine Fundamental</h3>
@@ -497,7 +588,7 @@
         </div>
 
         <div class="sert-kartu">
-          <div class="sert-gambar">Linux<br>Fundamental</div>
+          <a class="sert-gambar-link" href="sertifikat/linux-fundamental-AC-667-61644122-29.pdf" target="_blank" rel="noopener" aria-label="Lihat PDF sertifikat Linux Fundamental"><img class="sert-img" src="sertifikat/linux-fundamental-AC-667-61644122-29.jpg" alt="Sertifikat Linux Fundamental — Muhammad Arfan Maulana" loading="lazy"></a>
           <div class="sert-isi">
             <span class="tag">Aguna Course</span>
             <h3>Linux Fundamental</h3>
@@ -514,7 +605,7 @@
         </div>
 
         <div class="sert-kartu">
-          <div class="sert-gambar">Network<br>Fundamental</div>
+          <a class="sert-gambar-link" href="sertifikat/network-fundamental-AC-159-22884775-42.pdf" target="_blank" rel="noopener" aria-label="Lihat PDF sertifikat Network Fundamental"><img class="sert-img" src="sertifikat/network-fundamental-AC-159-22884775-42.jpg" alt="Sertifikat Network Fundamental — Muhammad Arfan Maulana" loading="lazy"></a>
           <div class="sert-isi">
             <span class="tag">Aguna Course</span>
             <h3>Network Fundamental</h3>
