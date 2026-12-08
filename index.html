@@ -285,6 +285,43 @@
   .musik-info a:hover{text-decoration:underline}
   .musik-embed{width:100%;height:352px;border-radius:16px;border:1px solid var(--line);display:block;background:#121212}
 
+  /* Tombol musik melayang, gaya seperti referensi */
+  .musik-btn-fab{
+    position:fixed;right:22px;bottom:22px;z-index:90;
+    width:62px;height:62px;border-radius:19px;cursor:pointer;
+    background:linear-gradient(145deg,#103128,#061613 70%);
+    border:1px solid rgba(60,232,192,.50);
+    box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(45,212,170,.35),inset 0 1px 0 rgba(255,255,255,.14);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .musik-btn-fab:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 30px rgba(45,212,170,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+  .musik-btn-fab .titik{
+    position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;
+    background:var(--mint);box-shadow:0 0 8px rgba(60,232,192,.9);
+  }
+  .musik-btn-fab.aktif{background:linear-gradient(145deg,#155e50,#0a2e27 70%)}
+  .musik-popup{
+    position:fixed;right:22px;bottom:98px;z-index:90;
+    width:min(340px,calc(100vw - 44px));
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    padding:16px;box-shadow:0 24px 50px rgba(0,0,0,.6);
+    opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;
+    transition:opacity .3s ease,transform .3s ease,visibility .3s;
+  }
+  .musik-popup.tampil{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .musik-popup-atas{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .musik-popup-atas img{width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+  .musik-popup-atas .judul-pop{flex:1;min-width:0}
+  .musik-popup-atas .judul-pop b{display:block;font-size:15px}
+  .musik-popup-atas .judul-pop span{color:var(--muted);font-size:12.5px}
+  .musik-tutup{
+    background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer;
+    width:32px;height:32px;border-radius:10px;font-size:16px;line-height:1;flex:none;
+  }
+  .musik-tutup:hover{color:var(--text);border-color:var(--mint)}
+  .musik-popup iframe{width:100%;height:266px;border-radius:14px;border:1px solid var(--line);display:block;background:#121212}
+
   footer{
     padding:38px 24px 44px;text-align:center;color:#63766c;font-size:13px;
   }
@@ -672,6 +709,28 @@
 
 </main>
 
+<!-- Widget musik melayang -->
+<div class="musik-popup" id="musikPopup" role="dialog" aria-label="Player playlist Spotify">
+  <div class="musik-popup-atas">
+    <img src="playlist-cover.jpg" alt="Cover playlist Vibes tenang">
+    <div class="judul-pop">
+      <b>Vibes tenang</b>
+      <span>Playlist Spotify &bull; 47 lagu</span>
+    </div>
+    <button class="musik-tutup" id="musikTutup" type="button" aria-label="Tutup player musik">&times;</button>
+  </div>
+  <iframe id="musikFrame" title="Playlist Spotify Vibes Tenang" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" data-src="https://open.spotify.com/embed/playlist/6lVHlPRpUaWxzP2LLtpHEo?utm_source=generator&amp;theme=0"></iframe>
+</div>
+
+<button class="musik-btn-fab" id="musikFab" type="button" aria-label="Buka player musik" aria-expanded="false" aria-controls="musikPopup">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M9 18.2V6.1L19 4v12.2" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="6.4" cy="18.2" r="2.6" fill="#ffffff"/>
+    <circle cx="16.4" cy="16.2" r="2.6" fill="#ffffff"/>
+  </svg>
+  <span class="titik"></span>
+</button>
+
 <footer>
   &copy; 2026 Muhammad Arfan Maulana &bull; <em>Portofolio</em> &bull; SMK Wikrama Bogor
 </footer>
@@ -708,6 +767,33 @@
     }
     requestAnimationFrame(langkah);
     setTimeout(tutupLoader, 5000); // pengaman, jangan sampai loading nyangkut
+  })();
+
+  // Widget musik melayang: klik tombol untuk membuka/menutup player
+  (function () {
+    var fab = document.getElementById('musikFab');
+    var popup = document.getElementById('musikPopup');
+    var tutup = document.getElementById('musikTutup');
+    var frame = document.getElementById('musikFrame');
+    if (!fab || !popup) return;
+
+    function aturTerbuka(terbuka) {
+      popup.classList.toggle('tampil', terbuka);
+      fab.classList.toggle('aktif', terbuka);
+      fab.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
+      if (terbuka && frame && frame.dataset.src && !frame.src) {
+        frame.src = frame.dataset.src; // player baru dimuat saat pertama dibuka
+      }
+    }
+    fab.addEventListener('click', function () {
+      aturTerbuka(!popup.classList.contains('tampil'));
+    });
+    if (tutup) {
+      tutup.addEventListener('click', function () { aturTerbuka(false); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') aturTerbuka(false);
+    });
   })();
 
   var pengamat = new IntersectionObserver(function (entries) {
