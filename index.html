@@ -171,10 +171,10 @@
   .tentang-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:start;position:relative}
   .foto-kartu{
     background:var(--panel2);border:1px solid var(--line);border-radius:20px;
-    aspect-ratio:4/4.6;transform:rotate(-3deg);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    color:var(--muted);text-align:center;padding:20px;
+    aspect-ratio:3/4;transform:rotate(-3deg);
+    overflow:hidden;
   }
+  .foto-profil{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
   .foto-kartu .inisial{
     font-family:"Instrument Serif",serif;font-style:italic;font-size:72px;color:var(--mint);line-height:1;
   }
@@ -361,8 +361,7 @@
     <div class="panel muncul">
       <div class="tentang-grid">
         <div class="foto-kartu">
-          <div class="inisial">AM</div>
-          <p>Foto profil menyusul</p>
+          <img class="foto-profil" src="foto-arfan.jpg" alt="Foto Muhammad Arfan Maulana">
         </div>
         <div>
           <div class="label-kecil">About me</div>
