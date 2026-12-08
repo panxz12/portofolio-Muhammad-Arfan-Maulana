@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portofolio — Muhammad Arfan Maulana | TJKT SMK Wikrama Bogor</title>
+<meta name="description" content="Portofolio Muhammad Arfan Maulana, siswa TJKT SMK Wikrama Bogor. Keahlian: Linux, Cloud Computing, MikroTik, Cybersecurity, dan Cabling." />
+<style>
+  :root{
+    --bg:#060b14;
+    --bg2:#0a1220;
+    --card:rgba(255,255,255,.045);
+    --card-border:rgba(255,255,255,.09);
+    --text:#eef4ff;
+    --muted:#9fb0c9;
+    --cyan:#22d3ee;
+    --teal:#2dd4bf;
+    --violet:#a78bfa;
+    --green:#34d399;
+    --amber:#fbbf24;
+    --pink:#f472b6;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(34,211,238,.18), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(167,139,250,.16), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, rgba(45,212,191,.12), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(to bottom,black 0%,transparent 75%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  ::selection{background:rgba(34,211,238,.35)}
+
+  /* ---------- NAVBAR ---------- */
+  nav{
+    position:sticky;top:14px;z-index:50;
+    max-width:1120px;margin:14px auto 0;padding:0 22px;
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px 18px;border-radius:16px;
+    background:rgba(10,18,32,.78);backdrop-filter:blur(16px);
+    border:1px solid var(--card-border);box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    color:#06121f;font-weight:900;font-size:15px;
+    box-shadow:0 8px 22px rgba(34,211,238,.35);
+  }
+  .brand small{display:block;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .nav-links{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}
+  .nav-links a:hover{color:var(--cyan)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:12px;font-weight:700;font-size:14px;
+    border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--cyan),var(--teal));color:#04121c;box-shadow:0 10px 26px rgba(34,211,238,.30)}
+  .btn-primary:hover{transform:translateY(-2px);opacity:.95}
+  .btn-ghost{background:rgba(255,255,255,.05);border-color:var(--card-border);color:var(--text)}
+  .btn-ghost:hover{border-color:rgba(34,211,238,.5);color:var(--cyan)}
+  .menu-btn{display:none;background:none;border:1px solid var(--card-border);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:18px}
+
+  /* ---------- HERO ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:64px 0 40px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;
+    background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.30);color:#7dd3fc;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+  .hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.08;letter-spacing:-.03em;margin:20px 0 6px;font-weight:900}
+  .grad{background:linear-gradient(90deg,var(--cyan),var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .role{font-size:clamp(17px,2vw,21px);color:var(--muted);font-weight:600}
+  .hero p.lead{color:var(--muted);margin:16px 0 26px;max-width:560px;font-size:16.5px}
+  .hero p.lead strong{color:var(--text)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .stat{padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--card-border);min-width:132px}
+  .stat b{font-size:21px;display:block;line-height:1.1}
+  .stat span{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+
+  /* Profile / terminal card */
+  .profile-card{
+    border-radius:24px;overflow:hidden;border:1px solid var(--card-border);
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+    box-shadow:0 30px 60px rgba(0,0,0,.45);
+  }
+  .pc-head{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:rgba(0,0,0,.35);border-bottom:1px solid var(--card-border);font-family:Consolas,monospace;font-size:12.5px;color:var(--muted)}
+  .window-dots{display:flex;gap:7px}
+  .window-dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .pc-body{padding:22px}
+  .avatar-row{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .avatar{
+    width:66px;height:66px;border-radius:19px;flex:none;display:grid;place-items:center;
+    font-size:24px;font-weight:900;color:#06121f;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    box-shadow:0 12px 28px rgba(34,211,238,.35);
+  }
+  .avatar-row h3{font-size:18px;line-height:1.25}
+  .avatar-row p{color:var(--muted);font-size:13px}
+  .terminal{background:#04080f;border:1px solid var(--card-border);border-radius:14px;padding:16px;font-family:Consolas,"Courier New",monospace;font-size:12.8px;line-height:1.75;color:#b7c6dd;overflow-x:auto;white-space:nowrap}
+  .terminal .p{color:var(--teal)} .terminal .c{color:#64748b} .terminal .ok{color:var(--cyan)}
+  .caret{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .pc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--card-border)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:48px 0 8px}
+  .sec-head{margin-bottom:28px}
+  .sec-head .kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:6px 0 6px}
+  .sec-head p{color:var(--muted);max-width:640px}
+
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+  .panel{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:26px}
+  .panel h3{font-size:18px;margin-bottom:10px}
+  .panel p{color:var(--muted);font-size:15px}
+  .info-list{display:grid;gap:0}
+  .info-list li{list-style:none;display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.10);font-size:14.5px}
+  .info-list li:last-child{border-bottom:none}
+  .info-list .k{color:var(--muted);font-weight:600}
+  .info-list .v{font-weight:700;text-align:right}
+
+  /* ---------- SKILLS BARS ---------- */
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .bar-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:22px 24px}
+  .bar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .bar-top .name{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px}
+  .bar-top .pct{font-family:Consolas,monospace;font-weight:700;font-size:16px}
+  .icon{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+    font-size:18px;
+  }
+  .bar-track{height:11px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 12px}
+  .bar-fill{height:100%;width:0;border-radius:999px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
+  .bar-card p{color:var(--muted);font-size:13.8px;line-height:1.6}
+  .c-cyan{color:var(--cyan)} .c-teal{color:var(--teal)} .c-violet{color:var(--violet)} .c-green{color:var(--green)} .c-amber{color:var(--amber)}
+  .bg-cyan{background:linear-gradient(90deg,#0891b2,var(--cyan))}
+  .bg-teal{background:linear-gradient(90deg,#0d9488,var(--teal))}
+  .bg-violet{background:linear-gradient(90deg,#7c3aed,var(--violet))}
+  .bg-green{background:linear-gradient(90deg,#059669,var(--green))}
+  .bg-amber{background:linear-gradient(90deg,#d97706,var(--amber))}
+  .ib-cyan{background:rgba(34,211,238,.12)} .ib-teal{background:rgba(45,212,191,.12)}
+  .ib-violet{background:rgba(167,139,250,.12)} .ib-green{background:rgba(52,211,153,.12)} .ib-amber{background:rgba(251,191,36,.12)}
+  .bar-card.wide{grid-column:1 / -1}
+
+  /* ---------- EDUCATION / FOCUS ---------- */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .edu-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden}
+  .edu-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
+  .edu-card .when{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+  .edu-card h3{font-size:19px;margin:8px 0 4px}
+  .edu-card p{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.22);color:#a5e8fb}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    text-align:center;padding:48px 28px;border-radius:26px;margin:44px 0 10px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--card-border);
+  }
+  .contact h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin-bottom:10px}
+  .contact p{color:var(--muted);max-width:540px;margin:0 auto 24px}
+  .contact .hero-actions{justify-content:center}
+
+  footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,.07);margin-top:36px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:40px}
+    .about-grid,.edu{grid-template-columns:1fr}
+    .bars{grid-template-columns:1fr}
+    .nav-links{
+      display:none;position:absolute;top:calc(100% + 10px);left:22px;right:22px;
+      flex-direction:column;gap:4px;padding:14px;border-radius:16px;
+      background:rgba(10,18,32,.97);border:1px solid var(--card-border);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:10px 12px;border-radius:10px}
+    .nav-links a:hover{background:rgba(255,255,255,.06)}
+    .menu-btn{display:block}
+    .nav-cta{display:none}
+  }
+  @media print{
+    nav,.hero-actions,.menu-btn{display:none!important}
+    body{background:#fff;color:#111}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#beranda">
+      <span class="brand-mark">AM</span>
+      <span>Muhammad Arfan Maulana<small>TJKT &bull; SMK Wikrama Bogor</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <a class="btn btn-primary nav-cta" href="#kontak">Hubungi Saya</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">&#9776;</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="beranda">
+    <div>
+      <span class="badge"><span class="dot"></span> Siswa SMK Wikrama Bogor &bull; Jurusan TJKT</span>
+      <h1>Halo, saya<br /><span class="grad">Muhammad Arfan Maulana</span></h1>
+      <div class="role">Teknik Jaringan Komputer &amp; Telekomunikasi</div>
+      <p class="lead">
+        Siswa SMK Wikrama Bogor jurusan <strong>TJKT</strong> yang tertarik di bidang
+        <strong>jaringan komputer, cloud computing, dan cybersecurity</strong>.
+        Saya terbiasa belajar secara praktik — mengkonfigurasi MikroTik &amp; Linux,
+        membangun server di cloud, sampai merakit kabel jaringan secara langsung.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#keahlian">Lihat Keahlian &darr;</a>
+        <a class="btn btn-ghost" href="#tentang">Tentang Saya</a>
+        <button class="btn btn-ghost" onclick="window.print()">&#128424; Cetak / Simpan PDF</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>84%</b><span>Linux — Keahlian Tertinggi</span></div>
+        <div class="stat"><b>5</b><span>Keahlian Utama</span></div>
+        <div class="stat"><b>TJKT</b><span>Jurusan</span></div>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="pc-head">
+        <span class="window-dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></span>
+        <span>arfan@wikrama:~</span>
+        <span>terminal</span>
+      </div>
+      <div class="pc-body">
+        <div class="avatar-row">
+          <div class="avatar">AM</div>
+          <div>
+            <h3>Muhammad Arfan Maulana</h3>
+            <p>Siswa TJKT — SMK Wikrama Bogor</p>
+          </div>
+        </div>
+        <div class="terminal">
+          <div><span class="p">$</span> whoami</div>
+          <div class="ok">muhammad-arfan-maulana</div>
+          <div><span class="p">$</span> cat jurusan.txt</div>
+          <div>TJKT - SMK Wikrama Bogor</div>
+          <div><span class="p">$</span> ./skills --top</div>
+          <div>linux ............ 84%</div>
+          <div>cloud ............ 80%</div>
+          <div>mikrotik ......... 80%</div>
+          <div><span class="p">$</span> <span class="caret"></span></div>
+        </div>
+        <div class="pc-tags">
+          <span class="tag">&#128268; Network</span>
+          <span class="tag">&#9729;&#65039; Cloud</span>
+          <span class="tag">&#128013; Linux</span>
+          <span class="tag">&#128737;&#65039; Cybersecurity</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TENTANG ================= -->
+  <section id="tentang" class="reveal">
+    <div class="sec-head">
+      <div class="kicker">Tentang Saya</div>
+      <h2>Belajar jaringan dengan <span class="grad">cara praktik</span></h2>
+      <p>Sedikit perkenalan tentang diri saya dan fokus yang sedang saya tekuni di sekolah.</p>
+    </div>
+    <div class="about-grid">
+      <div class="panel">
+        <h3>&#128075; Halo!</h3>
+        <p>
+          Nama saya <strong style="color:var(--text)">Muhammad Arfan Maulana</strong>, siswa kelas TJKT di
+          <strong style="color:var(--text)">SMK Wikrama Bogor</strong>. Di jurusan Teknik Jaringan Komputer dan
+          Telekomunikasi, saya belajar bagaimana jaringan komputer bekerja — mulai dari kabel fisiknya,
+          konfigurasinya di MikroTik dan Linux, menghosting layanan di cloud, sampai cara mengamankannya.
+        </p>
+        <p style="margin-top:12px">
+          Bagi saya, belajar paling efektif adalah dengan mencoba langsung: mencabut dan memasang kabel,
+          mengutak-atik konfigurasi sampai jalan, dan memecahkan masalah ketika jaringan bermasalah.
+          Itulah yang membuat saya terus semangat menekuni bidang ini.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>&#128203; Data Diri</h3>
+        <ul class="info-list">
+          <li><span class="k">Nama Lengkap</span><span class="v">Muhammad Arfan Maulana</span></li>
+          <li><span class="k">Sekolah</span><span class="v">SMK Wikrama Bogor</span></li>
+          <li><span class="k">Jurusan</span><span class="v">TJKT</span></li>
+          <li><span class="k">Bidang Fokus</span><span class="v">Jaringan &amp; Cloud</span></li>
+          <li><span class="k">Keahlian Teratas</span><span class="v">Linux (84%)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEAHLIAN ================= -->
+  <section id="keahlian" class="reveal">
+    <div class="sec-head">
+      <div class="kicker">Keahlian Saya</div>
+      <h2>Tingkat penguasaan <span class="grad">keahlian</span></h2>
+      <p>Persentase di bawah adalah tingkat penguasaan saya saat ini di masing-masing bidang, sesuai pembelajaran di sekolah.</p>
+    </div>
+
+    <div class="bars">
+      <!-- Linux 84% -->
+      <div class="bar-card">
+        <div class="bar-top">
+          <span class="name"><span class="icon ib-green">&#128013;</span> Linux</span>
+          <span class="pct c-green">84%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bg-green" data-w="84"></div></div>
+        <p>Keahlian tertinggi saya. Instalasi dan administrasi Linux, perintah terminal, manajemen user &amp; file, mengatur service dan permission.</p>
+      </div>
+
+      <!-- Cloud Computing 80% -->
+      <div class="bar-card">
+        <div class="bar-top">
+          <span class="name"><span class="icon ib-cyan">&#9729;&#65039;</span> Cloud Computing</span>
+          <span class="pct c-cyan">80%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bg-cyan" data-w="80"></div></div>
+        <p>Membangun layanan di cloud, seperti membuat instance server (EC2), mengatur VPC, dan menjalankan web server di infrastruktur cloud.</p>
+      </div>
+
+      <!-- MikroTik 80% -->
+      <div class="bar-card">
+        <div class="bar-top">
+          <span class="name"><span class="icon ib-violet">&#128266;</span> MikroTik</span>
+          <span class="pct c-violet">80%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bg-violet" data-w="80"></div></div>
+        <p>Konfigurasi RouterOS: routing, DHCP, hotspot, NAT, firewall dasar, dan manajemen bandwidth pada perangkat MikroTik.</p>
+      </div>
+
+      <!-- Cybersecurity 77% -->
+      <div class="bar-card">
+        <div class="bar-top">
+          <span class="name"><span class="icon ib-teal">&#128737;&#65039;</span> Cybersecurity</span>
+          <span class="pct c-teal">77%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bg-teal" data-w="77"></div></div>
+        <p>Dasar keamanan jaringan dan sistem: firewall, pengaturan akses, mengenali ancaman, serta cara melindungi layanan yang berjalan.</p>
+      </div>
+
+      <!-- Cabling 60% -->
+      <div class="bar-card wide">
+        <div class="bar-top">
+          <span class="name"><span class="icon ib-amber">&#128268;</span> Cabling</span>
+          <span class="pct c-amber">60%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bg-amber" data-w="60"></div></div>
+        <p>Keahlian saya yang masih terus saya kembangkan. Membuat dan memasang kabel jaringan UTP: crimping konektor RJ45, kabel straight &amp; cross-over, serta pengujian kabel dengan LAN tester hingga tersambung dengan benar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PENDIDIKAN ================= -->
+  <section id="pendidikan" class="reveal">
+    <div class="sec-head">
+      <div class="kicker">Pendidikan &amp; Fokus</div>
+      <h2>Riwayat <span class="grad">pendidikan</span></h2>
+      <p>Tempat saya belajar dan bidang yang sedang saya dalami saat ini.</p>
+    </div>
+    <div class="edu">
+      <div class="edu-card">
+        <div class="when">Saat Ini — Sedang Menempuh</div>
+        <h3>SMK Wikrama Bogor</h3>
+        <p>Jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT). Fokus pada administrasi jaringan, server, cloud, dan keamanan jaringan melalui pembelajaran teori dan praktik langsung di lab.</p>
+        <div class="chips">
+          <span class="chip">Administrasi Jaringan</span>
+          <span class="chip">Server Linux</span>
+          <span class="chip">MikroTik</span>
+          <span class="chip">Cloud Computing</span>
+        </div>
+      </div>
+      <div class="edu-card" style="--x:1">
+        <div class="when" style="color:var(--violet)">Fokus Pengembangan</div>
+        <h3>Yang Sedang Saya Dalami</h3>
+        <p>Saya ingin terus meningkatkan kemampuan agar siap terjun ke dunia kerja di bidang jaringan dan cloud — terutama memperdalam Linux, MikroTik, dan keamanan jaringan, sembari memperbaiki keahlian cabling saya.</p>
+        <div class="chips">
+          <span class="chip" style="background:rgba(167,139,250,.10);border-color:rgba(167,139,250,.3);color:#c4b5fd">Network Engineer</span>
+          <span class="chip" style="background:rgba(167,139,250,.10);border-color:rgba(167,139,250,.3);color:#c4b5fd">SysAdmin Linux</span>
+          <span class="chip" style="background:rgba(167,139,250,.10);border-color:rgba(167,139,250,.3);color:#c4b5fd">Cloud &amp; Security</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAK ================= -->
+  <!-- PENTING: Ganti bagian di bawah ini dengan kontak asli Anda (email, GitHub, LinkedIn, Instagram) -->
+  <section id="kontak" class="reveal">
+    <div class="contact">
+      <div class="badge" style="margin-bottom:16px"><span class="dot"></span> Terbuka untuk belajar &amp; kolaborasi</div>
+      <h2>Mari terhubung dengan saya</h2>
+      <p>
+        Terima kasih sudah mengunjungi portofolio saya. Jika ingin berdiskusi soal jaringan,
+        cloud, atau sekadar bertukar ilmu — jangan sungkan untuk menghubungi saya.
+      </p>
+      <div class="hero-actions">
+        <!-- Ganti email@example.com dengan email asli Anda -->
+        <a class="btn btn-primary" href="mailto:email@example.com">&#9993;&#65039; Kirim Email</a>
+        <a class="btn btn-ghost" href="https://github.com/panxz12" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p style="margin:18px auto 0;font-size:13px">SMK Wikrama Bogor &bull; TJKT &bull; Bogor, Jawa Barat</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Muhammad Arfan Maulana &bull; Siswa TJKT SMK Wikrama Bogor &bull; Dibuat dengan HTML, CSS &amp; JavaScript
+  </div>
+</footer>
+
+<script>
+  // Menu mobile
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function () {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { navLinks.classList.remove('open'); });
+  });
+
+  // Animasi skill bar + efek reveal saat masuk layar
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        entry.target.querySelectorAll('.bar-fill').forEach(function (bar) {
+          bar.style.width = bar.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.18 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+</script>
+</body>
+</html>
