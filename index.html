@@ -4,233 +4,302 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portofolio — Muhammad Arfan Maulana</title>
-<meta name="description" content="Portofolio Muhammad Arfan Maulana, siswa TJKT SMK Wikrama Bogor.">
+<meta name="description" content="Portofolio Muhammad Arfan Maulana, siswa TJKT SMK Wikrama Bogor. Keahlian: Linux, Cloud Computing, MikroTik, Cybersecurity, dan Cabling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root{
+    --bg:#f8f7f4;
+    --surface:#ffffff;
+    --text:#17202b;
+    --muted:#667085;
+    --line:#e6e3dc;
+    --accent:#0f766e;
+    --accent-soft:#e6f2f0;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Plus Jakarta Sans","Segoe UI",system-ui,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  a{color:inherit}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
 
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f4f2;
-    color: #222;
-    line-height: 1.7;
-    font-size: 16px;
+  /* Navbar */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.92);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-dalam{
+    max-width:1020px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .brand{font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .brand span{color:var(--accent)}
+  .nav-link a{
+    text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;margin-left:24px;
+  }
+  .nav-link a:hover{color:var(--accent)}
+
+  /* Hero */
+  .hero{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
+    padding:56px 0 48px;
+  }
+  .label{
+    display:inline-block;font-size:13px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:6px 14px;margin-bottom:20px;
+  }
+  .hero h1{font-size:44px;line-height:1.15;letter-spacing:-.03em;font-weight:800}
+  .hero .jurusan{font-size:19px;color:var(--muted);font-weight:600;margin-top:8px}
+  .hero .intro{color:#3d4756;margin:18px 0 26px;max-width:520px}
+  .tombol{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;font-size:14.5px;
+    padding:12px 22px;border-radius:10px;transition:background .2s;
+  }
+  .btn-utama{background:var(--accent);color:#fff}
+  .btn-utama:hover{background:#115e59}
+  .btn-pendek{border:1px solid var(--line);background:var(--surface);color:var(--text)}
+  .btn-pendek:hover{border-color:var(--accent);color:var(--accent)}
+  .info-atas{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--muted)}
+  .info-atas b{display:block;color:var(--text);font-size:15px}
+
+  .foto-besar{
+    width:100%;aspect-ratio:4/4.4;max-width:360px;margin-left:auto;
+    background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    color:var(--muted);text-align:center;padding:20px;
+  }
+  .foto-besar .inisial{
+    width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;
+  }
+  .foto-besar p{font-size:14px;font-weight:600}
+
+  /* Section umum */
+  section{padding:38px 0 6px}
+  .judul{margin-bottom:24px}
+  .judul h2{font-size:27px;letter-spacing:-.02em;font-weight:800}
+  .judul p{color:var(--muted);max-width:600px;margin-top:4px}
+  .judul h2::after{
+    content:"";display:block;width:44px;height:4px;border-radius:99px;
+    background:var(--accent);margin-top:12px;
   }
 
-  a { color: #1d4ed8; }
-  a:hover { text-decoration: none; }
-
-  /* Bagian atas */
-  header {
-    background: #fff;
-    border-bottom: 1px solid #ddd;
+  .tentang-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+  .kartu{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
   }
-  .header-dalam {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+  .kartu p{color:#3d4756}
+  .kartu p + p{margin-top:12px}
+  .data-diri{list-style:none}
+  .data-diri li{
+    display:flex;justify-content:space-between;gap:14px;
+    padding:11px 0;border-bottom:1px solid #f0eee8;font-size:14.5px;
   }
-  .header-dalam .nama-situs { font-weight: bold; font-size: 17px; }
-  nav a {
-    color: #444;
-    text-decoration: none;
-    margin-left: 18px;
-    font-size: 14px;
-  }
-  nav a:hover { color: #1d4ed8; text-decoration: underline; }
-
-  main {
-    max-width: 760px;
-    margin: 24px auto 40px;
-    background: #fff;
-    border: 1px solid #ddd;
-    padding: 36px 34px 30px;
-  }
-
-  h1 { font-size: 30px; line-height: 1.3; }
-  .sub { color: #555; margin-top: 4px; }
-
-  .profil {
-    display: flex;
-    gap: 22px;
-    margin-top: 24px;
-    align-items: flex-start;
-  }
-  .foto {
-    width: 140px;
-    height: 175px;
-    flex: none;
-    border: 1px dashed #aaa;
-    background: #fafafa;
-    color: #888;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 13px;
-    padding: 10px;
-  }
-  .profil p { color: #333; }
-
-  h2 {
-    font-size: 20px;
-    margin: 34px 0 12px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #e3e3e3;
-  }
-  p { margin-bottom: 12px; }
-  ul { margin-left: 20px; }
-  li { margin-bottom: 7px; }
+  .data-diri li:last-child{border-bottom:none}
+  .data-diri .k{color:var(--muted);font-weight:600}
+  .data-diri .v{font-weight:700;text-align:right}
 
   /* Keahlian */
-  .skill { margin-bottom: 18px; }
-  .skill-atas {
-    display: flex;
-    justify-content: space-between;
-    font-weight: bold;
-    font-size: 15px;
+  .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .skill-kartu{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
   }
-  .skill-atas .persen { font-weight: normal; color: #555; }
-  .bar {
-    height: 8px;
-    background: #e6e6e6;
-    margin: 6px 0 6px;
-  }
-  .bar span {
-    display: block;
-    height: 100%;
-    background: #2f4b7c;
-  }
-  .skill p { color: #555; font-size: 14px; margin: 0; }
+  .skill-atas{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .skill-atas h3{font-size:16.5px;font-weight:800}
+  .skill-atas .persen{font-weight:800;color:var(--accent);font-size:16px}
+  .bar{background:#eceae4;height:8px;border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .bar span{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .skill-kartu p{color:var(--muted);font-size:14px;line-height:1.65}
+  .skill-kartu.lebar{grid-column:1 / -1}
 
-  footer {
-    max-width: 760px;
-    margin: 0 auto 36px;
-    padding: 0 20px;
-    color: #777;
-    font-size: 13px;
-    text-align: center;
+  /* Praktik */
+  .praktik-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .praktik-list li{
+    list-style:none;display:flex;gap:18px;padding:18px 24px;align-items:baseline;
+    border-bottom:1px solid #f0eee8;
+  }
+  .praktik-list li:last-child{border-bottom:none}
+  .nomor{font-weight:800;color:var(--accent);font-size:14px;flex:none;width:26px}
+  .praktik-list b{display:block;font-size:15.5px}
+  .praktik-list span{color:var(--muted);font-size:14px}
+
+  /* Pendidikan + kontak */
+  .dua-kolom{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .kontak{background:var(--accent-soft);border:1px solid #cfe3de;border-radius:var(--radius);padding:26px}
+  .kontak a{color:var(--accent);font-weight:700}
+
+  footer{
+    margin-top:48px;padding:26px 24px 36px;text-align:center;
+    color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);
   }
 
-  @media (max-width: 600px) {
-    main { margin: 0; border: none; border-bottom: 1px solid #ddd; padding: 28px 20px; }
-    .profil { flex-direction: column; }
-    nav a { margin-left: 12px; }
-    h1 { font-size: 25px; }
+  @media (max-width:820px){
+    .hero,.tentang-grid,.dua-kolom{grid-template-columns:1fr}
+    .skill-grid{grid-template-columns:1fr}
+    .foto-besar{margin:0;aspect-ratio:16/10}
+    .hero h1{font-size:34px}
+    .nav-link a{margin-left:16px}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-dalam">
-    <div class="nama-situs">Muhammad Arfan Maulana</div>
-    <nav>
+<nav>
+  <div class="nav-dalam">
+    <div class="brand">arfan<span>.</span>maulana</div>
+    <div class="nav-link">
       <a href="#tentang">Tentang</a>
       <a href="#keahlian">Keahlian</a>
       <a href="#praktik">Praktik</a>
       <a href="#pendidikan">Pendidikan</a>
       <a href="#kontak">Kontak</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <h1>Muhammad Arfan Maulana</h1>
-  <p class="sub">Siswa TJKT di SMK Wikrama Bogor</p>
-
-  <div class="profil">
-    <div class="foto">Foto profil<br>(menyusul)</div>
-    <div>
-      <p>
-        Saya siswa jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT)
-        di SMK Wikrama Bogor. Di sekolah saya belajar tentang jaringan komputer,
-        server, dan cloud computing — bukan cuma teori di kelas, tapi juga
-        praktik langsung di lab.
-      </p>
-      <p>
-        GitHub saya:
-        <a href="https://github.com/panxz12" target="_blank" rel="noopener">github.com/panxz12</a>
-      </p>
     </div>
   </div>
+</nav>
 
-  <h2 id="tentang">Tentang saya</h2>
-  <p>
-    Nama saya Muhammad Arfan Maulana. Saya bersekolah di SMK Wikrama Bogor,
-    mengambil jurusan TJKT. Dari jurusan ini saya belajar bagaimana jaringan
-    disusun dan dirawat, mulai dari kabelnya sampai ke server yang berjalan
-    di cloud.
-  </p>
-  <p>
-    Pelajaran yang paling saya sukai adalah yang ada praktiknya. Misalnya
-    ketika harus membuat jaringan Mikrotik sampai tersambung ke internet,
-    atau menjalankan server Linux sampai bisa diakses dari komputer lain.
-    Kalau belum jalan, ya dicari terus masalahnya sampai ketemu.
-  </p>
+<main class="wrap">
 
-  <h2 id="keahlian">Keahlian</h2>
-  <p>Ini tingkat penguasaan saya saat ini di masing-masing bidang:</p>
+  <!-- Hero -->
+  <header class="hero">
+    <div>
+      <span class="label">Siswa SMK Wikrama Bogor &bull; TJKT</span>
+      <h1>Muhammad Arfan Maulana</h1>
+      <p class="jurusan">Teknik Jaringan Komputer dan Telekomunikasi</p>
+      <p class="intro">
+        Saya siswa TJKT di SMK Wikrama Bogor. Di sekolah saya belajar jaringan
+        komputer, server, dan cloud computing — bukan cuma teori, tapi juga
+        praktik langsung di lab, mulai dari kabel sampai ke server di cloud.
+      </p>
+      <div class="tombol">
+        <a class="btn btn-utama" href="#keahlian">Lihat keahlian saya</a>
+        <a class="btn btn-pendek" href="https://github.com/panxz12" target="_blank" rel="noopener">GitHub saya</a>
+      </div>
+      <div class="info-atas">
+        <div><b>Linux 84%</b>keahlian tertinggi</div>
+        <div><b>5 bidang</b>yang saya pelajari</div>
+        <div><b>Bogor</b>SMK Wikrama Bogor</div>
+      </div>
+    </div>
 
-  <div class="skill">
-    <div class="skill-atas"><span>Linux</span><span class="persen">84%</span></div>
-    <div class="bar"><span style="width:84%"></span></div>
-    <p>Menginstal Linux dan memakai perintah dasar terminal, mengatur user, file, dan permission.</p>
-  </div>
+    <div class="foto-besar">
+      <div class="inisial">AM</div>
+      <p>Foto profil menyusul</p>
+    </div>
+  </header>
 
-  <div class="skill">
-    <div class="skill-atas"><span>Cloud Computing</span><span class="persen">80%</span></div>
-    <div class="bar"><span style="width:80%"></span></div>
-    <p>Dasar-dasar cloud di AWS, seperti membuat VPC dan menjalankan instance EC2.</p>
-  </div>
+  <!-- Tentang -->
+  <section id="tentang">
+    <div class="judul">
+      <h2>Tentang saya</h2>
+    </div>
+    <div class="tentang-grid">
+      <div class="kartu">
+        <p>
+          Nama saya Muhammad Arfan Maulana, siswa jurusan Teknik Jaringan
+          Komputer dan Telekomunikasi (TJKT) di SMK Wikrama Bogor. Dari
+          jurusan ini saya belajar bagaimana jaringan disusun dan dirawat,
+          mulai dari kabelnya sampai ke server yang berjalan di cloud.
+        </p>
+        <p>
+          Pelajaran yang paling saya sukai adalah yang ada praktiknya. Misalnya
+          ketika harus membuat jaringan Mikrotik sampai tersambung, atau
+          menjalankan server Linux sampai bisa diakses dari komputer lain.
+          Kalau belum jalan, ya dicari terus masalahnya sampai ketemu.
+        </p>
+      </div>
+      <div class="kartu">
+        <ul class="data-diri">
+          <li><span class="k">Nama</span><span class="v">Muhammad Arfan Maulana</span></li>
+          <li><span class="k">Sekolah</span><span class="v">SMK Wikrama Bogor</span></li>
+          <li><span class="k">Jurusan</span><span class="v">TJKT</span></li>
+          <li><span class="k">Fokus belajar</span><span class="v">Jaringan &amp; cloud</span></li>
+          <li><span class="k">Keahlian tertinggi</span><span class="v">Linux (84%)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <div class="skill">
-    <div class="skill-atas"><span>Mikrotik</span><span class="persen">80%</span></div>
-    <div class="bar"><span style="width:80%"></span></div>
-    <p>Konfigurasi dasar RouterOS, seperti IP address, DHCP, NAT, dan hotspot.</p>
-  </div>
+  <!-- Keahlian -->
+  <section id="keahlian">
+    <div class="judul">
+      <h2>Keahlian</h2>
+      <p>Tingkat penguasaan saya saat ini di masing-masing bidang.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-kartu">
+        <div class="skill-atas"><h3>Linux</h3><span class="persen">84%</span></div>
+        <div class="bar"><span style="width:84%"></span></div>
+        <p>Menginstal Linux dan memakai perintah dasar terminal, mengatur user, file, dan permission.</p>
+      </div>
+      <div class="skill-kartu">
+        <div class="skill-atas"><h3>Cloud Computing</h3><span class="persen">80%</span></div>
+        <div class="bar"><span style="width:80%"></span></div>
+        <p>Dasar-dasar cloud di AWS, seperti membuat VPC dan menjalankan instance EC2.</p>
+      </div>
+      <div class="skill-kartu">
+        <div class="skill-atas"><h3>Mikrotik</h3><span class="persen">80%</span></div>
+        <div class="bar"><span style="width:80%"></span></div>
+        <p>Konfigurasi dasar RouterOS, seperti IP address, DHCP, NAT, dan hotspot.</p>
+      </div>
+      <div class="skill-kartu">
+        <div class="skill-atas"><h3>Cybersecurity</h3><span class="persen">77%</span></div>
+        <div class="bar"><span style="width:77%"></span></div>
+        <p>Dasar keamanan jaringan, mengatur akses, dan mengamankan server yang berjalan.</p>
+      </div>
+      <div class="skill-kartu lebar">
+        <div class="skill-atas"><h3>Cabling</h3><span class="persen">60%</span></div>
+        <div class="bar"><span style="width:60%"></span></div>
+        <p>Membuat kabel UTP dengan crimping RJ45 dan mengetesnya dengan LAN tester. Bagian ini yang masih paling sering saya latih.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="skill">
-    <div class="skill-atas"><span>Cybersecurity</span><span class="persen">77%</span></div>
-    <div class="bar"><span style="width:77%"></span></div>
-    <p>Dasar keamanan jaringan, mengatur akses, dan mengamankan server yang berjalan.</p>
-  </div>
+  <!-- Praktik -->
+  <section id="praktik">
+    <div class="judul">
+      <h2>Praktik yang pernah saya lakukan</h2>
+      <p>Beberapa hal yang sudah pernah saya kerjakan langsung, di lab maupun di cloud.</p>
+    </div>
+    <ul class="praktik-list">
+      <li><span class="nomor">01</span><div><b>Web server di AWS</b><span>Membuat VPC dan menjalankan instance EC2 untuk web server.</span></div></li>
+      <li><span class="nomor">02</span><div><b>Monitoring server</b><span>Memantau kondisi server menggunakan Nagios.</span></div></li>
+      <li><span class="nomor">03</span><div><b>Jaringan Mikrotik di lab</b><span>Konfigurasi Mikrotik, termasuk DHCP dan hotspot.</span></div></li>
+      <li><span class="nomor">04</span><div><b>Kabel jaringan</b><span>Crimping kabel UTP straight dan cross-over, lalu dites dengan LAN tester.</span></div></li>
+      <li><span class="nomor">05</span><div><b>Server Linux</b><span>Menginstal dan mengatur server berbasis Linux.</span></div></li>
+    </ul>
+  </section>
 
-  <div class="skill">
-    <div class="skill-atas"><span>Cabling</span><span class="persen">60%</span></div>
-    <div class="bar"><span style="width:60%"></span></div>
-    <p>Membuat kabel UTP dengan crimping RJ45 dan mengetesnya dengan LAN tester. Bagian ini yang masih paling sering saya latih.</p>
-  </div>
+  <!-- Pendidikan & kontak -->
+  <section id="pendidikan">
+    <div class="dua-kolom">
+      <div class="kartu">
+        <div class="judul" style="margin-bottom:10px"><h2 style="font-size:22px">Pendidikan</h2></div>
+        <p><strong>SMK Wikrama Bogor</strong><br>
+        Jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT), sedang menempuh.</p>
+      </div>
+      <div class="kontak" id="kontak">
+        <div class="judul" style="margin-bottom:10px"><h2 style="font-size:22px">Kontak</h2></div>
+        <p>Saya bisa ditemukan di GitHub:<br>
+        <a href="https://github.com/panxz12" target="_blank" rel="noopener">github.com/panxz12</a></p>
+        <p style="color:var(--muted);font-size:14px;margin-top:8px">Untuk keperluan sekolah, silakan hubungi saya lewat pihak sekolah.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2 id="praktik">Praktik yang pernah saya lakukan</h2>
-  <ul>
-    <li>Membuat VPC dan menjalankan instance EC2 di AWS untuk web server.</li>
-    <li>Memantau kondisi server menggunakan Nagios.</li>
-    <li>Konfigurasi Mikrotik di lab, termasuk DHCP dan hotspot.</li>
-    <li>Crimping kabel UTP (straight dan cross-over), lalu dites dengan LAN tester.</li>
-    <li>Menginstal dan mengatur server berbasis Linux.</li>
-  </ul>
-
-  <h2 id="pendidikan">Pendidikan</h2>
-  <p>
-    <strong>SMK Wikrama Bogor</strong> — Jurusan Teknik Jaringan Komputer
-    dan Telekomunikasi (TJKT), sedang menempuh.
-  </p>
-
-  <h2 id="kontak">Kontak</h2>
-  <p>
-    Saya bisa ditemukan di GitHub:
-    <a href="https://github.com/panxz12" target="_blank" rel="noopener">github.com/panxz12</a>.
-    Untuk keperluan sekolah, silakan hubungi saya lewat pihak sekolah.
-  </p>
 </main>
 
 <footer>
-  &copy; 2026 Muhammad Arfan Maulana &bull; SMK Wikrama Bogor &bull; Dibuat dengan HTML dan CSS
+  &copy; 2026 Muhammad Arfan Maulana &bull; SMK Wikrama Bogor
 </footer>
 
 </body>
