@@ -349,6 +349,18 @@
   }
   @keyframes ripple{to{transform:scale(4);opacity:0}}
 
+  /* Kursor emoji lucu yang mengikuti mouse */
+  #kursorEmoji{
+    display:none;position:fixed;top:0;left:0;z-index:10000;
+    font-size:34px;line-height:1;pointer-events:none;user-select:none;
+    opacity:0;transition:opacity .25s ease;will-change:transform;
+    filter:drop-shadow(0 4px 10px rgba(20,20,20,.25));
+  }
+  @media (pointer:fine) and (prefers-reduced-motion:no-preference){
+    body,body *{cursor:none !important}
+    #kursorEmoji{display:block}
+  }
+
   footer{
     padding:38px 24px 44px;text-align:center;color:#7A7261;font-size:13px;
   }
@@ -736,6 +748,8 @@
 
 </main>
 
+<div id="kursorEmoji" aria-hidden="true">&#128570;</div>
+
 <!-- Widget musik melayang -->
 <div class="musik-popup" id="musikPopup" role="dialog" aria-label="Player playlist Spotify">
   <div class="musik-popup-atas">
@@ -866,6 +880,58 @@
       }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
       bagian.forEach(function (s) { pemantauMenu.observe(s); });
     }
+  })();
+
+  // Kursor emoji: mengikuti mouse, wajahnya berubah saat hover, dan menyusut saat ditekan
+  (function () {
+    if (!window.matchMedia('(pointer:fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var el = document.getElementById('kursorEmoji');
+    if (!el) return;
+
+    var x = window.innerWidth / 2, y = window.innerHeight / 2;
+    var tx = x, ty = y;
+    var skala = 1, skalaTujuan = 1, rotasi = 0, muncul = false;
+
+    document.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!muncul) { x = tx; y = ty; muncul = true; el.style.opacity = '1'; }
+    });
+
+    document.addEventListener('pointerover', function (e) {
+      if (e.buttons !== 0) return; // jangan ganggu wajah saat sedang ditekan
+      var diAtasTombol = e.target.closest && e.target.closest('a, button');
+      el.dataset.hover = diAtasTombol ? '1' : '0';
+      el.textContent = diAtasTombol ? '\uD83D\uDE38' : '\uD83D\uDE3A'; // senyum lebar saat di atas tombol
+    });
+
+    document.addEventListener('pointerdown', function () {
+      skalaTujuan = 0.68; // terasa ketekan / menyusut
+      el.textContent = '\uD83D\uDE39'; // wajah ketekan
+    });
+
+    document.addEventListener('pointerup', function () {
+      skalaTujuan = 1;
+      el.textContent = el.dataset.hover === '1' ? '\uD83D\uDE38' : '\uD83D\uDE3A';
+    });
+
+    document.documentElement.addEventListener('mouseleave', function () {
+      el.style.opacity = '0';
+    });
+    document.documentElement.addEventListener('mouseenter', function () {
+      if (muncul) el.style.opacity = '1';
+    });
+
+    (function gerak() {
+      var dx = (tx - x) * 0.35;
+      var dy = (ty - y) * 0.35;
+      x += dx; y += dy;
+      skala += (skalaTujuan - skala) * 0.3;
+      var rotasiTujuan = Math.max(-10, Math.min(10, dx * 1.2));
+      rotasi += (rotasiTujuan - rotasi) * 0.15;
+      el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-55%) rotate(' + rotasi + 'deg) scale(' + skala + ')';
+      requestAnimationFrame(gerak);
+    })();
   })();
 
   var pengamat = new IntersectionObserver(function (entries) {
