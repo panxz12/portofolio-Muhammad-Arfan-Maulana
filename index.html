@@ -91,11 +91,14 @@
   .brand{font-weight:800;font-size:16.5px;letter-spacing:-.01em;text-decoration:none}
   .brand em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--mint);font-size:19px}
   .nav-link a{
-    text-decoration:none;color:#c4d2cb;font-size:13.5px;font-weight:600;margin-left:26px;
+    text-decoration:none;color:#c4d2cb;font-size:13.5px;font-weight:600;
+    margin-left:6px;padding:8px 15px;border-radius:999px;
+    transition:background-color .25s ease,color .25s ease,transform .15s ease;
   }
-  .nav-link a:hover{color:var(--mint)}
+  .nav-link a:hover{background:rgba(60,232,192,.12);color:var(--mint)}
+  .nav-link a.aktif{background:var(--mint);color:#04231c;font-weight:800}
   .nav-link a.pill{
-    border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--mint);
+    border:1px solid var(--line);color:var(--mint);
   }
   .nav-link a.pill:hover{background:rgba(60,232,192,.10)}
 
@@ -360,7 +363,7 @@
     .badge-layang.b-sembunyi{display:none}
     .foto-kartu{aspect-ratio:auto;height:200px;max-width:230px;margin:0 auto}
     .foto-kartu .inisial{font-size:46px}
-    .nav-link a{margin-left:16px}
+    .nav-link a{margin-left:4px;padding:7px 11px}
     .nav-link a.pill{display:none}
   }
 </style>
@@ -832,6 +835,36 @@
     el.appendChild(span);
     setTimeout(function () { span.remove(); }, 650);
   });
+
+  // Pil menu aktif mengikuti section yang sedang dilihat
+  (function () {
+    var tautan = document.querySelectorAll('.nav-link a[href^="#"]');
+    if (!tautan.length) return;
+
+    function aturAktif(id) {
+      tautan.forEach(function (a) {
+        a.classList.toggle('aktif', a.getAttribute('href') === '#' + id);
+      });
+    }
+
+    tautan.forEach(function (a) {
+      a.addEventListener('click', function () {
+        aturAktif(a.getAttribute('href').slice(1));
+      });
+    });
+
+    if (location.hash) aturAktif(location.hash.slice(1));
+
+    var bagian = document.querySelectorAll('main section[id]');
+    if ('IntersectionObserver' in window && bagian.length) {
+      var pemantauMenu = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) aturAktif(entry.target.id);
+        });
+      }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      bagian.forEach(function (s) { pemantauMenu.observe(s); });
+    }
+  })();
 
   var pengamat = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
